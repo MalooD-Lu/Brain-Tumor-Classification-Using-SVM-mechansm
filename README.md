@@ -1,73 +1,55 @@
-# **Brain-Tumor-Classification-Using-SVM-mechansm**
+# Brain Tumor Classification Using SVM
 
-This project aims to detect and classify brain tumors, specifically pituitary tumors, using Support Vector Machine (SVM) based on MRI scan images.
+Detect and classify brain tumors — specifically **pituitary tumors** — from MRI scans with a **Support Vector Machine (SVM)**, benchmarked against a logistic-regression baseline.
 
-# 📂 Project Structure
+## 📋 Overview
 
-# 📋 Project Overview
+Brain tumors are abnormal growths in the brain that can be benign or malignant, and early detection plays a crucial role in improving treatment outcomes. This project classifies MRI images as **no tumor** or **pituitary tumor** using classical machine-learning models.
 
-Brain tumors are abnormal growths in the brain that can be classified as malignant or benign. Early detection plays a crucial role in improving treatment outcomes. This project uses MRI images to classify brain tumors with the help of SVM for improved accuracy.
+## 📂 Project Structure
 
-# **➤ Why SVM?**
+```
+├── brain tumor.pptx                          # Presentation
+├── respaper.pdf                              # Reference paper
+├── Brain tumor Detection using ... .docx     # Project report
+└── tumor/
+    ├── data/brain_tumor/
+    │   ├── Training/{no_tumor, pituitary_tumor}/
+    │   └── Testing/{no_tumor, pituitary_tumor}/
+    └── proj/
+        └── Untitled.ipynb                    # Notebook (data loading, features, SVM)
+```
 
-**Better Generalization:** Unlike logistic regression, SVM prevents overfitting by optimizing both classification error and model complexity.
+## 🧠 Methodology
 
-**Robust to Nonlinear Data:**  The RBF kernel in SVM efficiently handles complex decision boundaries for better classification.
+- **Data:** Kaggle brain-tumor MRI dataset — 1,401 images total
+  - 1,222 training (395 no tumor, 827 pituitary tumor)
+  - 179 testing (105 no tumor, 74 pituitary tumor)
+- **Preprocessing:** resized to 200×200, grayscale conversion, median filtering.
+- **Feature extraction:** 14 features extracted per image; 4 prominent features selected for classification.
+- **Models:** SVM (RBF kernel) compared against logistic regression, 80:20 train-test split.
+- **Labels:** class 0 = No Tumor, class 1 = Pituitary Tumor.
 
-# 🧠 Methodology
+## ➤ Why SVM?
 
-## Data Collection:
+- **Better generalisation:** unlike logistic regression, SVM optimises both classification error and model complexity to limit overfitting.
+- **Handles non-linear boundaries:** the RBF kernel captures complex decision boundaries.
 
-MRI scans dataset obtained from Kaggle.
+## 📈 Results
 
-1401 images used in total:
+- SVM achieved strong training accuracy with tuned hyperparameters.
+- On the held-out test set, SVM generalised better than logistic regression (≈3% accuracy gap).
 
-1222 for training (395 no tumor, 827 pituitary tumor)
+## 🚀 How to Run
 
-179 for testing (105 no tumor, 74 pituitary tumor)
+```bash
+pip install -r requirements.txt
+jupyter notebook tumor/proj/Untitled.ipynb
+```
 
-## Preprocessing:
+Run all cells in the notebook. Update the dataset path at the top if your folder layout differs.
 
-Resizing images to 200x200.
+## 📝 References
 
-Grayscale conversion and median filtering.
-
-## Feature Extraction:
-
-14 features extracted from MRI images; 4 prominent features identified for classification.
-
-## Model Training:
-
-Trained using linear function SVM with an 80:20 train-test split.
-
-## Prediction & Evaluation:
-
-Class 0: No Tumor
-
-Class 1: Pituitary Tumor
-
-# 📈 Results
-
-Training Accuracy: Achieved using SVM with optimal hyperparameters.
-
-Testing Accuracy: Slight variance (~3%) ensures better generalization than logistic regression.
-
-# 🚀 How to Run
-
-Clone the repository:
-
-Install Dependencies:
-
-Run the Jupyter Notebook:
-
-Navigate to the tumor/proj folder.
-
-Open Brain_Tumor_Classification.ipynb and run the code cells.
-
-# 📝 References
-
-Mayo Clinic - Pituitary Tumors
-
-Scikit-learn Documentation
-
-For further details, refer to the provided documentation in the project. 😊
+- Mayo Clinic — Pituitary Tumors
+- scikit-learn documentation
